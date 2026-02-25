@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<h2>Invoice Generator</h2>
+
+<label>Name:</label><br>
+<input type="text" id="name"><br><br>
+
+<label>Amount:</label><br>
+<input type="number" id="amount"><br><br>
+
+<button onclick="generatePDF()">Generate PDF</button>
+
+<script>
+async function generatePDF() {
+    const { jsPDF } = window.jspdf;
+
+    let name = document.getElementById("name").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+    let tax = amount * 0.18;
+    let total = amount + tax;
+
+    const doc = new jsPDF();
+
+    doc.setFontSize(18);
+    doc.text("Invoice", 80, 20);
+
+    doc.setFontSize(12);
+    doc.text("Name: " + name, 20, 40);
+    doc.text("Amount: " + amount.toFixed(2), 20, 50);
+    doc.text("Tax (18%): " + tax.toFixed(2), 20, 60);
+    doc.text("Total: " + total.toFixed(2), 20, 70);
+
+    doc.save("invoice.pdf");
+}
+</script>
+
+</body>
+</html>
